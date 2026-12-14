@@ -1,0 +1,31 @@
+# Environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Data (never commit datasets; only the empty placeholder is tracked)
+data/*
+!data/.gitkeep
+
+# Model weights / run artifacts (never commit)
+artifacts/
+models/
+*.joblib
+*.pkl
+
+# Secrets
+.env
+.env.*
+*.key
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

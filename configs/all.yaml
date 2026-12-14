@@ -1,0 +1,42 @@
+# Full experiment: FD001 (one fault mode) + FD003 (two fault modes).
+# Both are single-operating-condition subsets of NASA C-MAPSS.
+datasets: [FD001, FD003]
+data_dir: data/raw
+artifact_dir: artifacts
+results_dir: results
+seeds: [0, 1, 2]
+
+window: 30
+rul_cap: 125
+
+# Engine-level split of the 100 training engines. Never split cycles.
+split:
+  train: 60
+  cal: 20    # conformal calibration engines
+  test: 20   # held-out engines from the training file
+
+# Calibration/holdout engines are truncated at a seeded random cycle between
+# these fractions of their total life (mimics the truncated NASA test set).
+truncation:
+  min_fraction: 0.5
+  max_fraction: 0.95
+
+ridge:
+  alpha: 1.0
+
+lgbm:
+  n_estimators: 500
+  learning_rate: 0.03
+  num_leaves: 15
+  min_child_samples: 20
+  subsample: 0.8
+  subsample_freq: 1
+  colsample_bytree: 0.8
+  reg_lambda: 1.0
+
+conformal:
+  alphas: [0.1, 0.2]
+  # Two bins (low / high predicted RUL), used by the Mondrian variant and
+  # for conditional-coverage reporting. With 20 calibration engines, bins
+  # need at least 9 points for a finite 90% conformal quantile.
+  rul_bin_edges: [0, 75, 1000]
